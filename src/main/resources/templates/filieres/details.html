@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Filière</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/eleves">
+                        <i class="bi bi-people-fill"></i> Élèves
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/filieres">
+                        <i class="bi bi-diagram-3-fill"></i> Filières
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">
+                        <i class="bi bi-book-fill"></i> Cours
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenu principal -->
+<div class="container mt-4">
+    <!-- En-tête -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="bi bi-diagram-3-fill text-primary"></i>
+            Détails de la Filière
+        </h2>
+        <a href="/filieres" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <!-- Informations de la filière -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0" th:text="${filiere.nom}">Informatique</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Code:</strong> <span class="badge bg-info" th:text="${filiere.code}">INF</span></p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>ID:</strong> <span th:text="${filiere.id}">1</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des Élèves -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-people-fill"></i>
+                Élèves inscrits
+                <span class="badge bg-light text-dark" th:text="${#lists.size(filiere.eleves)}">0</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Numéro d'inscription</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="eleve : ${filiere.eleves}">
+                        <td th:text="${eleve.id}">1</td>
+                        <td th:text="${eleve.nom}">Dupont</td>
+                        <td th:text="${eleve.prenom}">Jean</td>
+                        <td>
+                                    <span class="badge bg-secondary"
+                                          th:text="${eleve.dossierAdministratif?.numeroInscription}">
+                                        INF-2025-1
+                                    </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(filiere.eleves)}">
+                        <td colspan="4" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i> Aucun élève inscrit
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des Cours -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-book-fill"></i>
+                Cours proposés
+                <span class="badge bg-light text-dark" th:text="${#lists.size(filiere.cours)}">0</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Code</th>
+                        <th>Intitulé</th>
+                        <th>Nombre d'élèves</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cours : ${filiere.cours}">
+                        <td><span class="badge bg-info" th:text="${cours.code}">INF101</span></td>
+                        <td th:text="${cours.intitule}">Programmation Java</td>
+                        <td>
+                            <span class="badge bg-primary" th:text="${#lists.size(cours.eleves)}">0</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(filiere.cours)}">
+                        <td colspan="3" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i> Aucun cours proposé
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

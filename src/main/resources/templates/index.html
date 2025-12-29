@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Gestion Scolaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/eleves">
+                        <i class="bi bi-people-fill"></i> Élèves
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/filieres">
+                        <i class="bi bi-diagram-3-fill"></i> Filières
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">
+                        <i class="bi bi-book-fill"></i> Cours
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">
+            <i class="bi bi-mortarboard-fill"></i> Application de Gestion Scolaire
+        </h1>
+        <p class="lead mb-4">
+            Gérez efficacement vos élèves, filières et cours avec notre plateforme moderne
+        </p>
+        <p class="mb-0">
+            <small>Développé avec Spring Boot, Thymeleaf & Bootstrap</small>
+        </p>
+    </div>
+</section>
+
+<!-- Features Section -->
+<div class="container mb-5">
+    <h2 class="text-center mb-5 fw-bold">Fonctionnalités Principales</h2>
+
+    <div class="row g-4">
+        <!-- Card Élèves -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow border-0">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">Gestion des Élèves</h4>
+                    <p class="card-text text-muted mb-4">
+                        Ajoutez, modifiez et supprimez les élèves. Affectez-les à une filière et
+                        inscrivez-les aux cours. Générez automatiquement les dossiers administratifs.
+                    </p>
+                    <a href="/eleves" class="btn btn-primary">
+                        <i class="bi bi-arrow-right-circle"></i> Accéder
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Filières -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow border-0">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">Gestion des Filières</h4>
+                    <p class="card-text text-muted mb-4">
+                        Créez et gérez vos filières. Visualisez les élèves inscrits et les cours
+                        proposés par chaque filière. Consultez les statistiques détaillées.
+                    </p>
+                    <a href="/filieres" class="btn btn-success">
+                        <i class="bi bi-arrow-right-circle"></i> Accéder
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Cours -->
+        <div class="col-md-4">
+            <div class="card feature-card shadow border-0">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                    <h4 class="card-title fw-bold mb-3">Gestion des Cours</h4>
+                    <p class="card-text text-muted mb-4">
+                        Gérez votre catalogue de cours. Rattachez chaque cours à une filière et
+                        consultez le nombre d'élèves inscrits à chaque cours.
+                    </p>
+                    <a href="/cours" class="btn btn-warning">
+                        <i class="bi bi-arrow-right-circle"></i> Accéder
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Info Section -->
+<div class="container mb-5">
+    <div class="card shadow border-0">
+        <div class="card-body p-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="fw-bold mb-3">
+                        <i class="bi bi-lightbulb-fill text-warning"></i> À propos du système
+                    </h3>
+                    <p class="mb-2">
+                        <strong>Cette application permet de :</strong>
+                    </p>
+                    <ul class="list-unstyled ms-4">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Gérer les élèves avec création automatique du dossier administratif
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Générer le numéro d'inscription au format : FILIERE-ANNEE-ID
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Affecter les élèves à une filière et les inscrire à plusieurs cours
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            Visualiser les relations entre filières, cours et élèves
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-gear-fill text-primary" style="font-size: 6rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+        <p class="mb-0">
+            <i class="bi bi-code-slash"></i>
+            Application de Gestion Scolaire - Spring Boot & Thymeleaf
+        </p>
+        <p class="mb-0 mt-2">
+            <small class="text-muted">Mini Projet - 2025</small>
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

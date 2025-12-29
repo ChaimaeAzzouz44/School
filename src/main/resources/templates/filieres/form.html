@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${filiere.id == 0} ? 'Ajouter une filière' : 'Modifier la filière'">Formulaire Filière</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/eleves">
+                        <i class="bi bi-people-fill"></i> Élèves
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/filieres">
+                        <i class="bi bi-diagram-3-fill"></i> Filières
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">
+                        <i class="bi bi-book-fill"></i> Cours
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenu principal -->
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-diagram-3-fill"></i>
+                        <span th:text="${filiere.id == 0} ? 'Ajouter une filière' : 'Modifier la filière'">Formulaire</span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/filieres/save}" th:object="${filiere}" method="post">
+                        <!-- ID caché -->
+                        <input type="hidden" th:field="*{id}">
+
+                        <!-- Code de la filière -->
+                        <div class="mb-3">
+                            <label for="code" class="form-label">
+                                <i class="bi bi-hash"></i> Code de la filière <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="code"
+                                   th:field="*{code}"
+                                   placeholder="Ex: INF"
+                                   required>
+                            <div class="form-text">Code unique de la filière (ex: INF, GC, ELEC)</div>
+                        </div>
+
+                        <!-- Nom de la filière -->
+                        <div class="mb-3">
+                            <label for="nom" class="form-label">
+                                <i class="bi bi-card-text"></i> Nom de la filière <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="nom"
+                                   th:field="*{nom}"
+                                   placeholder="Ex: Informatique"
+                                   required>
+                        </div>
+
+                        <!-- Boutons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/filieres" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
